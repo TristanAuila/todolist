@@ -1,24 +1,63 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
+    <SafeAreaProvider>
+      <StatusBar style="dark" />
+      <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+        <Stack.Screen 
+          name="add-task" 
+          options={{ 
+            presentation: 'modal',
+            animation: 'slide_from_bottom',
+            headerShown: false 
+          }} 
+        />
+        <Stack.Screen 
+          name="task-details" 
+          options={{ 
+            presentation: 'card',
+            animation: 'slide_from_right',
+            headerShown: false 
+          }} 
+        />
+        <Stack.Screen 
+          name="completed" 
+          options={{ 
+            presentation: 'card',
+            animation: 'slide_from_right',
+            headerShown: false 
+          }} 
+        />
+        {/* New Profile/Settings Screens */}
+        <Stack.Screen 
+          name="edit-profile" 
+          options={{ 
+            presentation: 'card',
+            animation: 'slide_from_right',
+            headerShown: false 
+          }} 
+        />
+        <Stack.Screen 
+          name="settings" 
+          options={{ 
+            presentation: 'card',
+            animation: 'slide_from_right',
+            headerShown: false 
+          }} 
+        />
+        <Stack.Screen 
+          name="security-center" 
+          options={{ 
+            presentation: 'card',
+            animation: 'slide_from_right',
+            headerShown: false 
+          }} 
+        />
       </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    </SafeAreaProvider>
   );
 }
